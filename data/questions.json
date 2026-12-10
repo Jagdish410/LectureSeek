@@ -1,7 +1,202 @@
 [
  {
-  "question": "How do I detect overfitting?",
-  "title": "Demo lecture",
-  "time": 45
+  "question": "How do I calculate the gain of an inverting amplifier?",
+  "title": "Operational Amplifiers Basics",
+  "time": 121
+ },
+ {
+  "question": "What does it mean when people say the two op-amp inputs are virtually shorted?",
+  "title": "Operational Amplifiers Basics",
+  "time": 65
+ },
+ {
+  "question": "Which circuit turns a square wave into a ramp-shaped signal?",
+  "title": "Operational Amplifiers Basics",
+  "time": 263
+ },
+ {
+  "question": "Why put a resistor across the feedback capacitor of an integrator?",
+  "title": "Operational Amplifiers Basics",
+  "time": 274
+ },
+ {
+  "question": "How do I stop a comparator from flickering when its input is noisy?",
+  "title": "Operational Amplifiers Basics",
+  "time": 325
+ },
+ {
+  "question": "What limits how quickly an amplifier output voltage can change?",
+  "title": "Operational Amplifiers Basics",
+  "time": 351
+ },
+ {
+  "question": "If I set the gain to 100 with a 741, how much frequency range do I get?",
+  "title": "Operational Amplifiers Basics",
+  "time": 379
+ },
+ {
+  "question": "Which amplifier configuration suits a weak sensor that cannot supply much current?",
+  "title": "Operational Amplifiers Basics",
+  "time": 189
+ },
+ {
+  "question": "What is the point of a unity-gain buffer?",
+  "title": "Operational Amplifiers Basics",
+  "time": 213
+ },
+ {
+  "question": "How can several input signals be combined into one output?",
+  "title": "Operational Amplifiers Basics",
+  "time": 222
+ },
+ {
+  "question": "What is the formula for updating weights during gradient descent?",
+  "title": "Machine Learning Fundamentals",
+  "time": 83
+ },
+ {
+  "question": "What goes wrong if the step size is set too high?",
+  "title": "Machine Learning Fundamentals",
+  "time": 112
+ },
+ {
+  "question": "Why is computing the gradient on all the data for every update a problem?",
+  "title": "Machine Learning Fundamentals",
+  "time": 129
+ },
+ {
+  "question": "How can I tell that a model has memorized its training data?",
+  "title": "Machine Learning Fundamentals",
+  "time": 192
+ },
+ {
+  "question": "Why should the final held-out set be touched only once?",
+  "title": "Machine Learning Fundamentals",
+  "time": 233
+ },
+ {
+  "question": "What is wrong with normalizing the data before splitting it?",
+  "title": "Machine Learning Fundamentals",
+  "time": 262
+ },
+ {
+  "question": "Which penalty makes some weights exactly zero?",
+  "title": "Machine Learning Fundamentals",
+  "time": 298
+ },
+ {
+  "question": "How does randomly turning off neurons help a neural network?",
+  "title": "Machine Learning Fundamentals",
+  "time": 309
+ },
+ {
+  "question": "Why can a spam detector that never flags anything still look 99 percent accurate?",
+  "title": "Machine Learning Fundamentals",
+  "time": 333
+ },
+ {
+  "question": "Which single score balances precision against recall?",
+  "title": "Machine Learning Fundamentals",
+  "time": 352
+ },
+ {
+  "question": "What happens at the negative electrode of a PEM cell?",
+  "title": "Green Hydrogen with PEM Electrolyzers and Batteries",
+  "time": 52
+ },
+ {
+  "question": "Which precious metals are used as catalysts in a PEM electrolyzer?",
+  "title": "Green Hydrogen with PEM Electrolyzers and Batteries",
+  "time": 61
+ },
+ {
+  "question": "At what voltage does the electrical input match the full reaction enthalpy?",
+  "title": "Green Hydrogen with PEM Electrolyzers and Batteries",
+  "time": 92
+ },
+ {
+  "question": "How can I estimate electrolyzer efficiency from the operating voltage?",
+  "title": "Green Hydrogen with PEM Electrolyzers and Batteries",
+  "time": 123
+ },
+ {
+  "question": "How much water is needed to make a kilogram of hydrogen?",
+  "title": "Green Hydrogen with PEM Electrolyzers and Batteries",
+  "time": 167
+ },
+ {
+  "question": "What is the typical electricity consumption of a whole system per kilogram of hydrogen?",
+  "title": "Green Hydrogen with PEM Electrolyzers and Batteries",
+  "time": 160
+ },
+ {
+  "question": "Why is a PEM stack a good match for fluctuating solar and wind output?",
+  "title": "Green Hydrogen with PEM Electrolyzers and Batteries",
+  "time": 175
+ },
+ {
+  "question": "What does a battery C-rate of 0.5 mean?",
+  "title": "Green Hydrogen with PEM Electrolyzers and Batteries",
+  "time": 238
+ },
+ {
+  "question": "Why does the electrolyzer's lowest allowed power make the scheduling model harder?",
+  "title": "Green Hydrogen with PEM Electrolyzers and Batteries",
+  "time": 330
+ },
+ {
+  "question": "How do you keep a curved power-to-hydrogen relationship inside a linear model?",
+  "title": "Green Hydrogen with PEM Electrolyzers and Batteries",
+  "time": 341
+ },
+ {
+  "question": "Why does a plain word-matching search miss a page about automobiles when I type cars?",
+  "title": "Semantic Search and Retrieval-Augmented Generation",
+  "time": 19
+ },
+ {
+  "question": "How many numbers are in a MiniLM sentence vector?",
+  "title": "Semantic Search and Retrieval-Augmented Generation",
+  "time": 50
+ },
+ {
+  "question": "When is a simple dot product the same as cosine similarity?",
+  "title": "Semantic Search and Retrieval-Augmented Generation",
+  "time": 77
+ },
+ {
+  "question": "What do I use when I have millions of vectors to search?",
+  "title": "Semantic Search and Retrieval-Augmented Generation",
+  "time": 106
+ },
+ {
+  "question": "Why should each text piece store the time range of the audio it came from?",
+  "title": "Semantic Search and Retrieval-Augmented Generation",
+  "time": 156
+ },
+ {
+  "question": "How can I avoid recomputing vectors for text that has not changed?",
+  "title": "Semantic Search and Retrieval-Augmented Generation",
+  "time": 167
+ },
+ {
+  "question": "How does retrieval help reduce made-up answers from a language model?",
+  "title": "Semantic Search and Retrieval-Augmented Generation",
+  "time": 206
+ },
+ {
+  "question": "What should the system do when no passage is close enough to the question?",
+  "title": "Semantic Search and Retrieval-Augmented Generation",
+  "time": 235
+ },
+ {
+  "question": "Which metric gives more credit when the right passage is ranked first?",
+  "title": "Semantic Search and Retrieval-Augmented Generation",
+  "time": 273
+ },
+ {
+  "question": "Why compare my system with a keyword method like BM25?",
+  "title": "Semantic Search and Retrieval-Augmented Generation",
+  "time": 291
  }
 ]
