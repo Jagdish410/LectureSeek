@@ -1,0 +1,211 @@
+{
+ "title": "Machine Learning Fundamentals",
+ "url": "",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 9.17,
+   "text": " Today we cover the core ideas of supervised machine learning, starting with what it means for a model to learn from data."
+  },
+  {
+   "start": 9.71,
+   "end": 21.79,
+   "text": " In supervised learning, we have a dataset of examples, each with input features and a known label, and we want a model that predicts the label for new inputs."
+  },
+  {
+   "start": 22.31,
+   "end": 31.48,
+   "text": " A model has parameters, such as the weights in a linear model, and learning means finding parameter values that make good predictions."
+  },
+  {
+   "start": 32.2,
+   "end": 42.2,
+   "text": " To measure how good the predictions are, we define a loss function that gives a single number for the error over the training data."
+  },
+  {
+   "start": 42.84,
+   "end": 51.59,
+   "text": " For regression, the most common choice is the mean squared error, which averages the squared differences between predictions and true values."
+  },
+  {
+   "start": 51.96,
+   "end": 57.8,
+   "text": " For classification, we usually use cross-entropy loss, which penalizes confident wrong predictions very heavily."
+  },
+  {
+   "start": 58.58,
+   "end": 67.33,
+   "text": " Now the central question is how to find the parameters that minimize the loss, and the standard answer is gradient descent."
+  },
+  {
+   "start": 67.6,
+   "end": 78.44,
+   "text": " The gradient of the loss points in the direction where the loss increases fastest, so we move the parameters a small step in the opposite direction."
+  },
+  {
+   "start": 78.89,
+   "end": 88.06,
+   "text": " The update rule is that the new weights equal the old weights minus the learning rate times the gradient of the loss."
+  },
+  {
+   "start": 88.71,
+   "end": 99.54,
+   "text": " You can picture it as walking downhill in fog, where you can only feel the slope under your feet and take one step at a time."
+  },
+  {
+   "start": 99.83,
+   "end": 107.33,
+   "text": " The learning rate controls the size of each step, and it is the most important hyperparameter to tune."
+  },
+  {
+   "start": 107.83,
+   "end": 116.16,
+   "text": " If the learning rate is too large, the updates overshoot the minimum and the loss can oscillate or even diverge."
+  },
+  {
+   "start": 116.38,
+   "end": 123.88,
+   "text": " If it is too small, training is stable but painfully slow, and it may stall on flat regions."
+  },
+  {
+   "start": 124.49,
+   "end": 133.24,
+   "text": " Plain batch gradient descent computes the gradient over the entire dataset for every single update, which is expensive for large datasets."
+  },
+  {
+   "start": 133.89,
+   "end": 140.14,
+   "text": " Stochastic gradient descent instead uses one example at a time, which is cheap but noisy."
+  },
+  {
+   "start": 140.69,
+   "end": 148.6,
+   "text": " In practice we use mini-batch gradient descent, with batch sizes such as thirty-two, sixty-four, or two hundred fifty-six examples."
+  },
+  {
+   "start": 149.33,
+   "end": 158.5,
+   "text": " The noise in mini-batch updates is not purely bad, because it can help the optimizer escape shallow local minima and saddle points."
+  },
+  {
+   "start": 158.88,
+   "end": 167.22,
+   "text": " Before training, it helps to scale your features, for example by standardizing each one to zero mean and unit variance."
+  },
+  {
+   "start": 167.84,
+   "end": 177.0,
+   "text": " Without scaling, features with large ranges dominate the gradient, and the loss surface becomes a long narrow valley where gradient descent zigzags."
+  },
+  {
+   "start": 177.56,
+   "end": 187.14,
+   "text": " Now let us talk about generalization, which is the real goal, because we care about performance on data the model has never seen."
+  },
+  {
+   "start": 187.69,
+   "end": 196.44,
+   "text": " Overfitting happens when a model memorizes noise in the training set, so training error is low but validation error is high."
+  },
+  {
+   "start": 196.91,
+   "end": 204.83,
+   "text": " Underfitting is the opposite problem, where the model is too simple and both training and validation errors are high."
+  },
+  {
+   "start": 205.53,
+   "end": 212.62,
+   "text": " This is the bias-variance tradeoff, since simple models have high bias and flexible models have high variance."
+  },
+  {
+   "start": 213.38,
+   "end": 221.72,
+   "text": " To detect overfitting we split the data into training, validation, and test sets, for example seventy, fifteen, and fifteen percent."
+  },
+  {
+   "start": 222.2,
+   "end": 228.45,
+   "text": " We fit the parameters on the training set and tune hyperparameters on the validation set."
+  },
+  {
+   "start": 229.05,
+   "end": 236.55,
+   "text": " The test set must be used only once, at the very end, to estimate the final performance honestly."
+  },
+  {
+   "start": 236.79,
+   "end": 247.62,
+   "text": " When data is limited, we use k-fold cross-validation, where the data is split into k parts and each part takes a turn as the validation set."
+  },
+  {
+   "start": 248.24,
+   "end": 255.32,
+   "text": " Common choices are five or ten folds, and the final score is the average over the folds."
+  },
+  {
+   "start": 255.91,
+   "end": 267.16,
+   "text": " A subtle mistake is data leakage, for instance fitting the scaler on the whole dataset before splitting, which lets information from the test set leak into training."
+  },
+  {
+   "start": 267.96,
+   "end": 277.54,
+   "text": " The correct approach is to fit the scaler using only the training data and then apply it to the validation and test data."
+  },
+  {
+   "start": 278.23,
+   "end": 282.82,
+   "text": " Regularization is a family of techniques that discourage overly complex models."
+  },
+  {
+   "start": 283.19,
+   "end": 292.36,
+   "text": " L2 regularization, also known as ridge regression, adds the sum of squared weights to the loss and shrinks all weights toward zero."
+  },
+  {
+   "start": 292.79,
+   "end": 304.04,
+   "text": " L1 regularization, known as lasso, adds the sum of absolute values of the weights and tends to push some weights exactly to zero, which gives sparse models."
+  },
+  {
+   "start": 304.64,
+   "end": 313.81,
+   "text": " In neural networks, dropout randomly switches off a fraction of neurons during training so the network cannot rely on any single neuron."
+  },
+  {
+   "start": 314.02,
+   "end": 320.69,
+   "text": " Early stopping is another simple method, where you stop training when the validation loss stops improving."
+  },
+  {
+   "start": 321.16,
+   "end": 327.41,
+   "text": " Finally, let us talk about evaluation metrics for classification, where accuracy can be badly misleading."
+  },
+  {
+   "start": 327.71,
+   "end": 337.71,
+   "text": " Suppose ninety-nine percent of emails are not spam, then a model that always predicts not spam gets ninety-nine percent accuracy and is completely useless."
+  },
+  {
+   "start": 337.98,
+   "end": 347.57,
+   "text": " Precision is the fraction of predicted positives that are truly positive, and recall is the fraction of true positives that the model finds."
+  },
+  {
+   "start": 347.8,
+   "end": 356.97,
+   "text": " The F1 score is the harmonic mean of precision and recall, and it is a good single number when classes are imbalanced."
+  },
+  {
+   "start": 357.63,
+   "end": 365.13,
+   "text": " To summarize, define a loss, minimize it with gradient descent, and always judge the model on held-out data."
+  },
+  {
+   "start": 365.41,
+   "end": 370.41,
+   "text": " Next time we will apply these ideas to neural networks and backpropagation."
+  }
+ ]
+}

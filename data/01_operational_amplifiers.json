@@ -1,0 +1,231 @@
+{
+ "title": "Operational Amplifiers Basics",
+ "url": "",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 8.75,
+   "text": " Welcome to this lecture on operational amplifiers, usually called op-amps, which are among the most useful building blocks in analog electronics."
+  },
+  {
+   "start": 9.14,
+   "end": 18.31,
+   "text": " An op-amp is a high-gain differential amplifier, which means it amplifies the voltage difference between its non-inverting input and its inverting input."
+  },
+  {
+   "start": 18.6,
+   "end": 28.6,
+   "text": " A real op-amp has an open-loop gain of one hundred thousand or more, a very high input impedance, and a very low output impedance."
+  },
+  {
+   "start": 29.19,
+   "end": 38.78,
+   "text": " When we analyze circuits, we use the ideal op-amp model, which assumes infinite gain, infinite input resistance, zero output resistance, and infinite bandwidth."
+  },
+  {
+   "start": 39.02,
+   "end": 48.6,
+   "text": " The most important idea in op-amp circuits is negative feedback, where a fraction of the output is fed back to the inverting input."
+  },
+  {
+   "start": 49.12,
+   "end": 59.12,
+   "text": " With negative feedback and a very large gain, the amplifier adjusts its output until the two input terminals sit at almost the same voltage."
+  },
+  {
+   "start": 59.54,
+   "end": 69.96,
+   "text": " This is called the virtual short, and it lets us say that the voltage at the inverting input equals the voltage at the non-inverting input."
+  },
+  {
+   "start": 70.19,
+   "end": 78.11,
+   "text": " Because the inputs draw essentially no current, we can also say that no current flows into either input terminal."
+  },
+  {
+   "start": 78.62,
+   "end": 86.95,
+   "text": " These two rules, equal input voltages and zero input current, are all you need to analyze most ideal op-amp circuits."
+  },
+  {
+   "start": 87.17,
+   "end": 98.42,
+   "text": " Let us start with the inverting amplifier, where the non-inverting input is grounded and the input signal goes through a resistor R in to the inverting input."
+  },
+  {
+   "start": 98.88,
+   "end": 104.3,
+   "text": " A feedback resistor R f connects the output back to the inverting input."
+  },
+  {
+   "start": 104.54,
+   "end": 115.37,
+   "text": " Since the inverting input sits at virtual ground, the input current is Vin divided by R in, and the same current must flow through R f."
+  },
+  {
+   "start": 115.63,
+   "end": 126.88,
+   "text": " That gives an output voltage of minus R f over R in times the input voltage, so the gain is negative R f divided by R in."
+  },
+  {
+   "start": 127.33,
+   "end": 135.67,
+   "text": " For example, with R in of ten kilohms and R f of one hundred kilohms, the gain is minus ten."
+  },
+  {
+   "start": 136.36,
+   "end": 147.2,
+   "text": " A half-volt input then produces minus five volts at the output, which is fine as long as the supply rails are comfortably larger than five volts."
+  },
+  {
+   "start": 147.47,
+   "end": 155.8,
+   "text": " The input impedance of the inverting amplifier is simply R in, because the inverting node is held at virtual ground."
+  },
+  {
+   "start": 156.14,
+   "end": 162.8,
+   "text": " Next is the non-inverting amplifier, where the input signal is applied directly to the non-inverting input."
+  },
+  {
+   "start": 163.38,
+   "end": 173.38,
+   "text": " A resistor divider made of R f and a ground resistor R g feeds a fraction of the output back to the inverting input."
+  },
+  {
+   "start": 174.15,
+   "end": 184.15,
+   "text": " Using the virtual short, the gain works out to one plus R f over R g, so it can never be smaller than one."
+  },
+  {
+   "start": 184.7,
+   "end": 194.28,
+   "text": " The input impedance of this configuration is extremely high, which makes it ideal for amplifying signals from sensors that cannot supply much current."
+  },
+  {
+   "start": 194.72,
+   "end": 205.97,
+   "text": " If we replace R f with a wire and remove R g, we get the voltage follower, also called a buffer, with a gain of exactly one."
+  },
+  {
+   "start": 206.75,
+   "end": 218.42,
+   "text": " A buffer looks like a perfect copy of the source voltage but isolates the source from the load, because it has high input impedance and low output impedance."
+  },
+  {
+   "start": 218.65,
+   "end": 225.73,
+   "text": " The summing amplifier extends the inverting amplifier by connecting several input resistors to the same inverting node."
+  },
+  {
+   "start": 226.45,
+   "end": 236.45,
+   "text": " Each input contributes its own current, so the output is minus R f times the sum of each input voltage divided by its resistor."
+  },
+  {
+   "start": 236.82,
+   "end": 243.07,
+   "text": " Summing amplifiers are used for audio mixing and for digital-to-analog converters built from weighted resistors."
+  },
+  {
+   "start": 243.36,
+   "end": 248.77,
+   "text": " If we replace the feedback resistor with a capacitor, we get an integrator."
+  },
+  {
+   "start": 249.04,
+   "end": 257.38,
+   "text": " The output of an integrator is minus one over R C times the integral of the input voltage over time."
+  },
+  {
+   "start": 257.76,
+   "end": 267.76,
+   "text": " When you feed a square wave into an integrator, the output is a triangle wave, because the integral of a constant is a ramp."
+  },
+  {
+   "start": 268.45,
+   "end": 278.87,
+   "text": " In practice a large resistor is placed in parallel with the capacitor, since otherwise a tiny DC offset would slowly drive the output into saturation."
+  },
+  {
+   "start": 279.18,
+   "end": 288.76,
+   "text": " Swapping the resistor and capacitor of the integrator gives a differentiator, whose output is proportional to the rate of change of the input."
+  },
+  {
+   "start": 289.31,
+   "end": 295.98,
+   "text": " Differentiators amplify high-frequency noise, so practical designs add a small series resistor or a limiting capacitor."
+  },
+  {
+   "start": 296.56,
+   "end": 303.64,
+   "text": " Now consider the comparator, which uses an op-amp with no feedback at all, in an open-loop configuration."
+  },
+  {
+   "start": 304.07,
+   "end": 313.23,
+   "text": " Because the gain is so large, the output slams to the positive or negative supply rail depending on which input is higher."
+  },
+  {
+   "start": 313.76,
+   "end": 320.01,
+   "text": " A noisy input near the threshold can make the comparator output chatter back and forth."
+  },
+  {
+   "start": 320.25,
+   "end": 330.25,
+   "text": " Adding positive feedback creates hysteresis, which is the idea behind the Schmitt trigger, and it gives two separate switching thresholds that remove the chatter."
+  },
+  {
+   "start": 330.48,
+   "end": 336.73,
+   "text": " Real op-amps have limits that the ideal model hides, and the first is output saturation."
+  },
+  {
+   "start": 337.06,
+   "end": 345.81,
+   "text": " The output cannot go beyond the supply rails, and in many amplifiers it stops a volt or two before reaching them."
+  },
+  {
+   "start": 346.42,
+   "end": 356.0,
+   "text": " The second limit is the slew rate, which is the maximum rate of change of the output voltage, measured in volts per microsecond."
+  },
+  {
+   "start": 356.46,
+   "end": 365.21,
+   "text": " If you ask the output to change faster than the slew rate, a sine wave turns into a distorted triangle-like wave."
+  },
+  {
+   "start": 365.59,
+   "end": 373.51,
+   "text": " The third limit is finite bandwidth, described by the gain-bandwidth product, which is roughly constant for a given op-amp."
+  },
+  {
+   "start": 374.06,
+   "end": 384.9,
+   "text": " The classic 741 has a gain-bandwidth product of about one megahertz, so a closed-loop gain of one hundred leaves you only about ten kilohertz of bandwidth."
+  },
+  {
+   "start": 385.37,
+   "end": 391.62,
+   "text": " In other words, the closed-loop bandwidth is the gain-bandwidth product divided by the closed-loop gain."
+  },
+  {
+   "start": 392.0,
+   "end": 400.33,
+   "text": " Real amplifiers also have an input offset voltage and small input bias currents, which produce errors in precision DC circuits."
+  },
+  {
+   "start": 401.01,
+   "end": 410.17,
+   "text": " To summarize, negative feedback and the virtual short let us design amplifiers, summers, integrators, and buffers with simple resistor and capacitor arithmetic."
+  },
+  {
+   "start": 410.79,
+   "end": 417.88,
+   "text": " In the next lecture we will look at active filters, which are built from the same ideas."
+  }
+ ]
+}

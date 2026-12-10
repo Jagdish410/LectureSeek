@@ -1,0 +1,206 @@
+{
+ "title": "Green Hydrogen with PEM Electrolyzers and Batteries",
+ "url": "",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 8.75,
+   "text": " In this lecture we look at how green hydrogen is produced from renewable electricity and how batteries can help the process."
+  },
+  {
+   "start": 9.18,
+   "end": 20.43,
+   "text": " Water electrolysis uses electrical energy to split water into hydrogen and oxygen, with the overall reaction two water molecules giving two hydrogen molecules and one oxygen molecule."
+  },
+  {
+   "start": 21.16,
+   "end": 30.32,
+   "text": " If the electricity comes from solar or wind, the hydrogen is called green hydrogen, because the process produces no direct carbon emissions."
+  },
+  {
+   "start": 30.57,
+   "end": 39.32,
+   "text": " A proton exchange membrane electrolyzer, or PEM electrolyzer, has a thin polymer membrane that conducts protons but blocks gases and electrons."
+  },
+  {
+   "start": 39.79,
+   "end": 46.46,
+   "text": " At the anode, water is oxidized in the oxygen evolution reaction, releasing oxygen, protons, and electrons."
+  },
+  {
+   "start": 46.99,
+   "end": 56.15,
+   "text": " The protons travel through the membrane to the cathode, where they combine with electrons from the external circuit to form hydrogen gas."
+  },
+  {
+   "start": 56.88,
+   "end": 64.38,
+   "text": " The anode catalyst is usually iridium-based, the cathode catalyst is usually platinum-based, and both are expensive noble metals."
+  },
+  {
+   "start": 65.08,
+   "end": 73.41,
+   "text": " The cell components, such as the bipolar plates, are made from titanium to survive the harsh acidic and oxidizing environment."
+  },
+  {
+   "start": 74.13,
+   "end": 78.29,
+   "text": " Now let us talk about voltage, because it determines efficiency."
+  },
+  {
+   "start": 78.66,
+   "end": 85.75,
+   "text": " The reversible cell voltage for splitting water is about one point two three volts at room temperature."
+  },
+  {
+   "start": 86.19,
+   "end": 97.03,
+   "text": " The thermoneutral voltage is about one point four eight volts, which is the voltage at which the electrical energy equals the total enthalpy of the reaction."
+  },
+  {
+   "start": 97.44,
+   "end": 106.19,
+   "text": " Real cells operate well above these values, typically between one point eight and two point two volts at high current density."
+  },
+  {
+   "start": 106.92,
+   "end": 117.34,
+   "text": " The extra voltage comes from overpotentials, namely activation losses at the electrodes, ohmic losses in the membrane and plates, and concentration losses from mass transport."
+  },
+  {
+   "start": 118.11,
+   "end": 127.7,
+   "text": " A simple estimate of cell efficiency on a higher heating value basis is one point four eight divided by the actual cell voltage."
+  },
+  {
+   "start": 127.99,
+   "end": 135.07,
+   "text": " For example, a cell running at one point nine volts has an efficiency of about seventy-eight percent."
+  },
+  {
+   "start": 135.38,
+   "end": 143.29,
+   "text": " The higher the current density, the higher the voltage, so there is a trade-off between hydrogen output and efficiency."
+  },
+  {
+   "start": 143.63,
+   "end": 154.47,
+   "text": " Hydrogen contains about thirty-three point three kilowatt-hours per kilogram on a lower heating value basis, and about thirty-nine point four on a higher heating value basis."
+  },
+  {
+   "start": 154.81,
+   "end": 164.39,
+   "text": " A complete electrolyzer system, including power electronics, pumps, and compression, typically consumes roughly fifty to fifty-five kilowatt-hours of electricity per kilogram of hydrogen."
+  },
+  {
+   "start": 164.88,
+   "end": 169.88,
+   "text": " Stoichiometrically, producing one kilogram of hydrogen needs about nine kilograms of water."
+  },
+  {
+   "start": 170.43,
+   "end": 178.77,
+   "text": " PEM electrolyzers respond very quickly to changes in power, which makes them well suited to variable solar and wind supply."
+  },
+  {
+   "start": 179.13,
+   "end": 186.63,
+   "text": " Alkaline electrolyzers are cheaper and mature, but they ramp more slowly and usually have a higher minimum load."
+  },
+  {
+   "start": 186.83,
+   "end": 194.33,
+   "text": " Renewable power is intermittent, so an electrolyzer connected directly to solar will see large swings in its input."
+  },
+  {
+   "start": 194.78,
+   "end": 203.53,
+   "text": " A battery energy storage system can smooth these swings by charging when generation is high and discharging when it is low."
+  },
+  {
+   "start": 203.95,
+   "end": 213.53,
+   "text": " Let me define a few battery terms, starting with capacity, which is the amount of energy the battery can store, measured in kilowatt-hours."
+  },
+  {
+   "start": 214.07,
+   "end": 219.49,
+   "text": " State of charge is the current stored energy as a percentage of capacity."
+  },
+  {
+   "start": 220.26,
+   "end": 231.1,
+   "text": " Depth of discharge is the percentage of capacity that has been used in a cycle, so it is one hundred percent minus the state of charge."
+  },
+  {
+   "start": 231.71,
+   "end": 243.79,
+   "text": " The C-rate describes how fast a battery is charged or discharged, where one C means using the full capacity in one hour and half a C means two hours."
+  },
+  {
+   "start": 244.3,
+   "end": 255.55,
+   "text": " Round-trip efficiency is the energy you get out divided by the energy you put in, and for lithium-ion batteries it is typically between eighty-five and ninety-five percent."
+  },
+  {
+   "start": 256.12,
+   "end": 262.37,
+   "text": " Battery life shortens with the number of cycles, deep discharges, high temperatures, and high C-rates."
+  },
+  {
+   "start": 262.98,
+   "end": 271.73,
+   "text": " Now we come to the optimization problem, which is to decide how to operate the electrolyzer and the battery over time."
+  },
+  {
+   "start": 271.96,
+   "end": 283.21,
+   "text": " We divide the day into time steps, typically one hour each, and at every step we choose the electrolyzer power and the battery charge or discharge power."
+  },
+  {
+   "start": 283.95,
+   "end": 292.28,
+   "text": " The objective can be to maximize hydrogen production, or to minimize the cost of electricity used, or to maximize profit."
+  },
+  {
+   "start": 292.95,
+   "end": 302.54,
+   "text": " The constraints include the power balance, so that supply from the grid and renewables equals the electrolyzer and battery demand at each step."
+  },
+  {
+   "start": 303.26,
+   "end": 313.26,
+   "text": " We also need limits on the battery state of charge, usually between ten and ninety percent, and limits on its charge and discharge power."
+  },
+  {
+   "start": 313.94,
+   "end": 323.94,
+   "text": " The electrolyzer has a maximum rated power and also a minimum load, often around ten percent of rating, below which it cannot operate safely."
+  },
+  {
+   "start": 324.38,
+   "end": 335.21,
+   "text": " The minimum load makes the electrolyzer either off or above the minimum, which needs a binary on-off variable, so the problem becomes a mixed-integer linear program."
+  },
+  {
+   "start": 335.65,
+   "end": 345.65,
+   "text": " The relationship between electrolyzer power and hydrogen output is slightly nonlinear, so we approximate it with piecewise linear segments to keep the model linear."
+  },
+  {
+   "start": 345.91,
+   "end": 359.66,
+   "text": " Charging and discharging the battery at the same time is physically wasteful, but a linear model can allow it when prices are negative, so we may add a binary variable to prevent it."
+  },
+  {
+   "start": 360.24,
+   "end": 368.16,
+   "text": " Solvers such as Gurobi or CPLEX, or open-source ones like CBC and HiGHS, can solve these scheduling models quickly."
+  },
+  {
+   "start": 368.39,
+   "end": 379.64,
+   "text": " To summarize, PEM electrolyzers convert electricity to hydrogen with an efficiency set by cell voltage, and batteries plus optimization help match their operation to variable renewable power."
+  }
+ ]
+}

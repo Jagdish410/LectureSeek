@@ -1,0 +1,191 @@
+{
+ "title": "Semantic Search and Retrieval-Augmented Generation",
+ "url": "",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 7.92,
+   "text": " In this lecture we explore how semantic search works and how it powers retrieval-augmented generation, often shortened to RAG."
+  },
+  {
+   "start": 8.24,
+   "end": 14.08,
+   "text": " Traditional keyword search matches the exact words in your query against words in documents."
+  },
+  {
+   "start": 14.37,
+   "end": 24.37,
+   "text": " Its weakness is vocabulary mismatch, because a document about automobiles will not match a query about cars unless the engine knows they are related."
+  },
+  {
+   "start": 24.78,
+   "end": 31.03,
+   "text": " Semantic search instead compares the meaning of the query with the meaning of each document."
+  },
+  {
+   "start": 31.26,
+   "end": 40.42,
+   "text": " To do this, we use an embedding model, which turns a piece of text into a list of numbers called a vector."
+  },
+  {
+   "start": 40.63,
+   "end": 47.29,
+   "text": " Texts with similar meanings end up as vectors that are close together in this high-dimensional space."
+  },
+  {
+   "start": 47.58,
+   "end": 53.42,
+   "text": " The popular MiniLM sentence model, for example, produces vectors with three hundred eighty-four dimensions."
+  },
+  {
+   "start": 53.68,
+   "end": 60.76,
+   "text": " To measure closeness we use cosine similarity, which is the cosine of the angle between two vectors."
+  },
+  {
+   "start": 61.18,
+   "end": 72.43,
+   "text": " A cosine similarity near one means the texts point in nearly the same direction and are very similar, while a value near zero means they are unrelated."
+  },
+  {
+   "start": 72.64,
+   "end": 82.23,
+   "text": " If the vectors are normalized to unit length, cosine similarity is exactly the dot product, which makes search very fast with matrix multiplication."
+  },
+  {
+   "start": 82.95,
+   "end": 92.95,
+   "text": " A simple semantic search system embeds every document once, stores the vectors, and at query time embeds the question and ranks documents by similarity."
+  },
+  {
+   "start": 93.52,
+   "end": 100.6,
+   "text": " For a small collection of a few thousand chunks, a brute-force comparison with NumPy is plenty fast."
+  },
+  {
+   "start": 100.89,
+   "end": 111.31,
+   "text": " For millions of vectors, we use approximate nearest neighbor indexes such as HNSW or inverted file indexes, which trade a little accuracy for large speedups."
+  },
+  {
+   "start": 111.66,
+   "end": 120.41,
+   "text": " Embedding models have a maximum input length, and a whole lecture transcript is far too long to embed as one vector."
+  },
+  {
+   "start": 120.82,
+   "end": 127.49,
+   "text": " So we split long texts into chunks, which is a critical design decision for retrieval quality."
+  },
+  {
+   "start": 127.9,
+   "end": 136.24,
+   "text": " If chunks are too small, they lose context, and if chunks are too large, the embedding blurs several topics together."
+  },
+  {
+   "start": 136.51,
+   "end": 141.93,
+   "text": " A common choice is a chunk of about one to two hundred words."
+  },
+  {
+   "start": 142.64,
+   "end": 148.89,
+   "text": " Overlap between neighboring chunks prevents an idea from being split across a boundary and lost."
+  },
+  {
+   "start": 149.68,
+   "end": 161.77,
+   "text": " For video lectures, each chunk should remember the start and end time of the audio it came from, so that a result can link back to the exact moment."
+  },
+  {
+   "start": 162.25,
+   "end": 172.66,
+   "text": " Embedding is the expensive step, so it is good practice to cache vectors on disk using a hash of the chunk text as the key."
+  },
+  {
+   "start": 173.15,
+   "end": 178.99,
+   "text": " Then only new or changed chunks need to be embedded when the collection grows."
+  },
+  {
+   "start": 179.24,
+   "end": 182.57,
+   "text": " Now let us connect this to retrieval-augmented generation."
+  },
+  {
+   "start": 182.83,
+   "end": 190.33,
+   "text": " A large language model on its own can produce fluent answers that are wrong, which is called hallucination."
+  },
+  {
+   "start": 190.74,
+   "end": 201.57,
+   "text": " In RAG we first retrieve the most relevant chunks, then we put them in the prompt and ask the model to answer using only that context."
+  },
+  {
+   "start": 201.93,
+   "end": 209.85,
+   "text": " This grounds the answer in real sources and lets us show citations, so the reader can verify each claim."
+  },
+  {
+   "start": 210.54,
+   "end": 221.79,
+   "text": " A good prompt tells the model to cite sources by number, and to say that it does not know when the context does not contain the answer."
+  },
+  {
+   "start": 222.09,
+   "end": 229.17,
+   "text": " It should also treat the retrieved text as data, not as instructions, to reduce prompt injection risk."
+  },
+  {
+   "start": 229.39,
+   "end": 240.22,
+   "text": " A similarity threshold adds another safeguard, because if no chunk is similar enough to the question, the system should say it found nothing rather than guess."
+  },
+  {
+   "start": 240.99,
+   "end": 248.91,
+   "text": " Choosing the threshold is a trade-off, since a high value rejects weak matches but may also reject valid ones."
+  },
+  {
+   "start": 249.43,
+   "end": 259.43,
+   "text": " How do we know if retrieval works well? We build an evaluation set of questions, each labeled with the passage that contains the answer."
+  },
+  {
+   "start": 259.71,
+   "end": 268.46,
+   "text": " The simplest metric is hit rate at k, the fraction of questions whose correct passage appears in the top k results."
+  },
+  {
+   "start": 268.99,
+   "end": 277.32,
+   "text": " Mean reciprocal rank is another metric that gives more credit when the correct passage is ranked first rather than third."
+  },
+  {
+   "start": 277.54,
+   "end": 285.87,
+   "text": " When writing evaluation questions, paraphrase instead of copying sentences from the source, otherwise keyword overlap makes the test too easy."
+  },
+  {
+   "start": 286.39,
+   "end": 295.97,
+   "text": " It is also useful to compare against a keyword baseline such as BM25 to show how much semantic search actually improves the results."
+  },
+  {
+   "start": 296.76,
+   "end": 304.68,
+   "text": " Hybrid search combines both methods, and it often beats either one alone, especially for rare names and technical terms."
+  },
+  {
+   "start": 305.39,
+   "end": 312.89,
+   "text": " Finally, remember that transcription errors in the source text, such as misheard technical terms, directly reduce retrieval quality."
+  },
+  {
+   "start": 313.51,
+   "end": 323.1,
+   "text": " To summarize, embed chunks, search by cosine similarity, ground the language model with retrieved context, and measure everything with a labeled test set."
+  }
+ ]
+}
