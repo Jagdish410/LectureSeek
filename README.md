@@ -1,4 +1,4 @@
-# Lecture Q\&A
+# LectureSeek
 
 Ask questions about lecture videos and jump to the moment that answers them.
 
