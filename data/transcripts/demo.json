@@ -1,0 +1,31 @@
+{
+ "title": "Demo lecture",
+ "url": "",
+ "segments": [
+  {
+   "start": 0,
+   "end": 20,
+   "text": "This is a made-up demo transcript. Today we talk about overfitting."
+  },
+  {
+   "start": 20,
+   "end": 40,
+   "text": "A model overfits when it memorises the training data and does poorly on new data."
+  },
+  {
+   "start": 40,
+   "end": 60,
+   "text": "You can spot it when training error keeps falling but validation error starts rising."
+  },
+  {
+   "start": 60,
+   "end": 80,
+   "text": "Common fixes are more data, a simpler model, regularisation and early stopping."
+  },
+  {
+   "start": 80,
+   "end": 100,
+   "text": "L2 regularisation adds a penalty on large weights to the loss function."
+  }
+ ]
+}
