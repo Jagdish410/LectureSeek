@@ -5,8 +5,8 @@ import streamlit as st
 import llm
 import rag
 
-st.set_page_config(page_title="Lecture Q&A", page_icon="🎓")
-st.title("🎓 Lecture Q&A")
+st.set_page_config(page_title="LectureSeek", page_icon="🎓")
+st.title("🎓 LectureSeek")
 st.caption("Ask a question and jump to the moment in the lecture that answers it.")
 
 
