@@ -2,6 +2,7 @@ import os
 
 import streamlit as st
 
+import evaluate
 import llm
 import rag
 
@@ -41,12 +42,15 @@ with st.sidebar:
     for title in sorted({c["title"] for c in chunks}):
         st.write("•", title)
 
-question = st.text_input("Your question")
-if question.strip():
+
+def ask_tab():
+    question = st.text_input("Your question")
+    if not question.strip():
+        return
     hits = [h for h in rag.search(question, chunks, vectors, encode, k) if h["score"] >= min_score]
     if not hits:
         st.info("I couldn't find this in the lectures.")
-        st.stop()
+        return
 
     key, model = setting("LLM_API_KEY"), setting("LLM_MODEL")
     if key and model:
@@ -65,3 +69,43 @@ if question.strip():
             st.write(h["text"])
             if h["url"]:
                 st.link_button("Watch from here", rag.moment_link(h["url"], h["start"]))
+
+
+def evaluation_tab():
+    st.write(
+        "Checks how often the right lecture moment appears in the top results "
+        "for the labelled questions in `data/questions.json`."
+    )
+    if not (rag.DATA / "questions.json").exists():
+        st.info("No data/questions.json found.")
+        return
+    if not st.button("Run evaluation"):
+        return
+    with st.spinner("Scoring questions..."):
+        r = evaluate.run(evaluate.load_questions(), chunks, vectors, encode)
+
+    st.caption(
+        f"{r['lectures']} lectures · {r['hours']:.1f} h · {r['chunks']} chunks · "
+        f"{r['questions']} questions"
+    )
+    cols = st.columns(5)
+    for col, kk in zip(cols, evaluate.KS):
+        col.metric(f"Hit@{kk}", f"{r['hit'][kk]:.0%}")
+    cols[3].metric(f"MRR@{r['top']}", f"{r['mrr']:.2f}")
+    cols[4].metric("Median latency", f"{r['median_ms']:.0f} ms")
+
+    misses = [row for row in r["rows"] if row["rank"] is None]
+    if misses:
+        st.write(f"**Missed in the top {r['top']}** ({len(misses)})")
+        st.dataframe(
+            [{"question": m["question"], "expected lecture": m["title"], "second": m["time"]} for m in misses],
+        )
+    else:
+        st.success(f"Every question was found in the top {r['top']}.")
+
+
+ask, evaluation = st.tabs(["Ask", "Evaluation"])
+with ask:
+    ask_tab()
+with evaluation:
+    evaluation_tab()
