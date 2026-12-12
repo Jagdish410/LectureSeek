@@ -9,7 +9,7 @@ DATA = Path(__file__).parent / "data"
 EMBED_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 
 
-def chunk_segments(segments, max_words=420, overlap=1):
+def chunk_segments(segments, max_words=120, overlap=1):
     """Join transcript segments into chunks of about max_words words.
 
     The last `overlap` segments are repeated at the start of the next chunk,
